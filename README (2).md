@@ -193,4 +193,4 @@ Colors use a gradient scale from 10% to 40%, and month 0 uses white text for rea
 
 ## Author
 
-Rutika Musale| LinkedIn: 
+Rutika Musale| LinkedIn: https://www.linkedin.com/in/rutika-musale-597a6739b

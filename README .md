@@ -1,6 +1,6 @@
 # Customer Repeat Purchase & Retention Analysis
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Dashboard.png.png)
 
 ## 1. Project overview
 

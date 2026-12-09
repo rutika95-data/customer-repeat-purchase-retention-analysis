@@ -3,13 +3,13 @@
 ![Dashboard](Dashboard.png)
 
 
-## 1. Project overview
+##  Project overview
 
 An end-to-end retail analytics project that studies how customers repeat their purchases and how many come back month after month. Starting from a real-world transaction dataset, I built a customer-level sample, cleaned it in Excel, analysed it with SQL in PostgreSQL, and delivered a one-page Power BI dashboard with key insights.
 
 **Result in one line:** about two-thirds of customers are repeat buyers, and they generate almost all revenue.
 
-## 2. My thinking process
+##  My thinking process
 
 - **Customers, not rows.** A retention analysis breaks if a customer's history is cut in half. So I did not take the first 50,000 rows. I counted rows per customer, shuffled customers with a stored random key, and selected whole customers until the total reached about 50,000 rows.
 - **Flag, don't delete.** Cancelled invoices are real events. I flagged them instead of deleting them, and excluded them only when counting purchases.
@@ -19,11 +19,11 @@ An end-to-end retail analytics project that studies how customers repeat their p
 - **Keep it explainable.** I used 2 tables (customers, transactions) and simple queries I can walk through line by line.
 - **Remove non-products.** Postage (`POST`) and Manual (`M`) are not products, so I removed them from the Power BI model.
 
-## 3. Business problem
+##  Business problem
 
 A retailer wants to know whether customers come back, how many stay, and where it can improve repeat purchases. Without this view, marketing effort cannot be aimed at the customers who matter most.
 
-## 4. Business questions answered
+##  Business questions answered
 
 1. Do customers come back? What share are repeat vs one-time buyers?
 2. How much revenue comes from repeat customers?
@@ -33,7 +33,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 6. Which products do repeat customers buy most?
 7. How do UK and non-UK customers compare? (via Region and Country slicers)
 
-## 5. Key findings
+##  Key findings
 
 | Metric | Result |
 |---|---|
@@ -60,7 +60,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 - December 2011 is a partial month, so the final retention point (Nov to Dec 2011, 23.2%) is excluded from the chart and from the range. A footnote on the dashboard explains this.
 - Time between purchases and inactive-customer analysis are not included.
 
-## 6. Data source
+##  Data source
 
 - **UCI Machine Learning Repository: Online Retail II**, sheet `Year 2010-2011` (1 Dec 2010 to 9 Dec 2011). Link: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - 541,910 rows, 8 columns: Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country.
@@ -68,7 +68,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 - Check the dataset's license and citation requirements on the UCI page.
 - Working sample: 537 customers, 49,930 order lines (49,151 after removing duplicates).
 
-## 7. Tools and tech stack
+##  Tools and tech stack
 
 | Tool | Used for |
 |---|---|
@@ -77,7 +77,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 | Power BI | Data model, DAX measures, dashboard |
 | Power Query | Removing non-product codes |
 
-## 8. Core concepts demonstrated
+##  Core concepts demonstrated
 
 - Customer-level sampling that preserves complete purchase histories
 - Data cleaning and validation (duplicates, extra spaces, cancellations, blanks)
@@ -87,7 +87,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 - DAX: `CALCULATE`, `DISTINCTCOUNT`, `DIVIDE`, calculated columns, cohort retention measure
 - Dashboard design, conditional formatting and business storytelling
 
-## 9. Project workflow
+##  Project workflow
 
 1. **Excel:** counted rows per customer (Pivot), assigned random keys, selected customers up to about 50,000 rows, extracted all their rows.
 2. **Excel:** trimmed extra spaces (10,330 cells), removed 779 exact duplicates, flagged 1,091 cancelled invoices, validated fields with formulas.
@@ -98,7 +98,7 @@ A retailer wants to know whether customers come back, how many stay, and where i
 7. **Dashboard polish:** fixed label overlaps, added a cohort heatmap with a readable color scale, formatted the month axis, and added a footnote for the excluded partial month.
 8. **Insights:** added a key insights panel and documented limitations.
 
-## 10. Sample SQL
+##  Sample SQL
 
 **Keep each customer's most recent country** (one customer had two countries):
 ```sql
@@ -145,7 +145,7 @@ ORDER BY a.m;
 
 The full script is in `sql/retail_analysis.sql`.
 
-## 11. Handling mixed data format
+##  Handling mixed data format
 
 - **StockCode mixes numbers and letters** (`71053` and `85123A`). Loaded as `TEXT` so no code is lost or converted.
 - **Invoice mixes numbers and a "C" prefix** (`C536379` = cancelled). Loaded as `TEXT`, then flagged with `LEFT(invoice,1) = 'C'`.
@@ -154,7 +154,7 @@ The full script is in `sql/retail_analysis.sql`.
 - **Non-product codes in StockCode** (`POST`, `M`). Removed in Power Query for product analysis.
 - **Customer with two countries.** Resolved with `DISTINCT ON`, keeping the most recent country.
 
-## 12. Dashboard structure
+## Dashboard structure
 
 One page, Teal and Amber theme:
 
@@ -173,7 +173,7 @@ The matrix on the dashboard shows, for each first-purchase month (cohort), what 
 
 Colors use a gradient scale from 10% to 40%, and month 0 uses white text for readability.
 
-## 13. How to reproduce this project
+##  How to reproduce this project
 
 1. Download Online Retail II from UCI and keep the original file unchanged.
 2. In Excel, build the customer-level sample: Pivot of rows per customer, random key (paste as values), running total up to about 50,000 rows, extract all rows for the selected customers.
@@ -194,4 +194,5 @@ Colors use a gradient scale from 10% to 40%, and month 0 uses white text for rea
 
 ## Author
 
-Rutika Musale| LinkedIn: https://www.linkedin.com/in/rutika-musale-597a6739b
+Rutika Musale| LinkedIn: https://www.linkedin.com/in/rutikamusale
+Email: musalerutika95@gmail.com
